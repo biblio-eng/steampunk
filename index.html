@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<!-- steampunk-vintus V32 GitHub — charte « Steampunk néo-victorien électrique » — page autonome (GitHub Pages) -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'esprit Steampunk – VINTUS Légendarium</title>
+<meta name="theme-color" content="#211C19">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="L'esprit steampunk : vapeur, laiton, rouages visibles, électricité rêvée et imaginaire du XIXe siècle. Une page de la Manufacture VINTUS Légendarium.">
+<link rel="icon" href="icons/engrenage-ampoule.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Expletus+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : néo-victorien, poétique, chaleureux — une manufacture d'imaginaires la nuit.
+   IDEA   : la page est une machine d'inventeur : rouages engrenés, ampoule qui chauffe, pistes de circuit où passe le courant.
+   PICTURE: train d'engrenages laiton/cuivre + ampoule à filament + manomètre, vapeur au tuyau.
+   COLOUR+TYPE : charte Vintus — ébène, acajou, cuivre, laiton, ivoire, vert-de-gris ; électrique (cyan, plasma, ambre) en sources lumineuses seulement.
+                 Cinzel Decorative / Cormorant Garamond / Lora / Special Elite ; Expletus Sans pour VINTUS.
+   LAYOUT : bandes pleine largeur séparées par des pistes de circuit, contenu ≤ 1180px, empilement sous 760px. */
+:root{
+  /* Palette patrimoniale */
+  --ebene:#211C19; --acajou:#493329; --cuivre:#96613D; --laiton:#B99A62; --ivoire:#E5D7B9; --vdg:#64776A; --bordeaux:#642F30;
+  /* Palette électrique */
+  --cyan:#36D9E8; --plasma:#58A9FF; --ambre:#E9A23B;
+  --bg:var(--ebene); --bg2:#2a221d; --panel:#30251f; --ink:var(--ivoire); --mute:#c9b99a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Lora,Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(55% 45% at 82% 8%,rgba(233,162,59,.10),transparent 70%),
+             radial-gradient(45% 40% at 8% 92%,rgba(54,217,232,.05),transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+a{color:var(--cyan)}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .5em;color:var(--laiton)}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;line-height:1.15;margin:0 0 .4em;color:var(--ivoire)}
+p{margin:0 0 1em;max-width:68ch}
+.note{font-family:"Special Elite",monospace;font-size:14px;color:var(--cuivre)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band.alt{background:var(--bg2)}
+
+/* ---------- Séparateur : piste de circuit avec impulsion ---------- */
+.circuit{position:relative;height:18px;margin:0 max(5vw,16px);overflow:hidden;
+  background:radial-gradient(circle,var(--laiton) 0 3px,transparent 3.5px) 40px 50%/160px 18px repeat-x}
+.circuit::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:linear-gradient(90deg,transparent,var(--cuivre) 8%,var(--laiton) 50%,var(--cuivre) 92%,transparent)}
+.circuit::after{content:"";position:absolute;top:7px;left:-80px;width:80px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 10px var(--cyan);animation:run 7s linear infinite}
+.circuit.b::after{background:linear-gradient(90deg,transparent,var(--plasma),transparent);box-shadow:0 0 10px var(--plasma);animation-delay:-3s;animation-duration:9s}
+@keyframes run{to{left:100%}}
+
+/* ---------- Navigation (cyan) ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(33,28,25,.93);backdrop-filter:blur(6px);border-bottom:1px solid rgba(185,154,98,.35)}
+.nav .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{font-family:"Expletus Sans",sans-serif;font-weight:700;color:var(--laiton);text-decoration:none;font-size:20px;margin-right:auto;line-height:1.1}
+.logo b{font-size:1.25em}
+.logo span{font-family:"Cinzel Decorative",serif;font-size:.68em;font-weight:400}
+.nav a.l{position:relative;color:var(--cyan);text-decoration:none;font:600 18px "Cormorant Garamond",serif;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.l:hover,.nav a.l:focus-visible{text-shadow:0 0 8px rgba(54,217,232,.7);outline:none}
+.nav a.l:focus-visible{text-decoration:underline}
+
+/* ---------- Menu mobile (trois barres) ---------- */
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid rgba(54,217,232,.45);border-radius:6px;background:rgba(54,217,232,.06);cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--cyan);border-radius:2px;box-shadow:0 0 6px rgba(54,217,232,.6);transition:transform .3s,opacity .2s,top .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:30px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mmenu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(26,21,18,.98);border-bottom:1px solid rgba(54,217,232,.35);box-shadow:0 18px 30px rgba(0,0,0,.6);padding:6px max(5vw,16px) 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+.mmenu.open{display:block;animation:drop .25s ease-out}
+@media(min-width:761px){.mmenu.open{display:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mmenu a{display:flex;align-items:center;min-height:48px;color:var(--cyan);text-decoration:none;font:600 20px "Cormorant Garamond",serif;border-bottom:1px solid rgba(185,154,98,.18)}
+.mmenu a:last-child{border-bottom:0}
+.mmenu a.sep{margin-top:8px;border-top:1px solid rgba(185,154,98,.35)}
+.mmenu a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+
+/* ---------- Interrupteur lumineux (bouton) ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:11px 20px 11px 16px;border:1px solid var(--laiton);border-radius:6px;
+  background:linear-gradient(180deg,#5a4233,#3a2b22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.45);
+  color:var(--cyan);text-decoration:none;font:600 19px "Cormorant Garamond",serif;transition:box-shadow .25s}
+.btn::before{content:"";width:10px;height:10px;border-radius:50%;background:#1d4d52;box-shadow:inset 0 0 2px #000;flex:none;transition:.25s}
+.btn:hover,.btn:focus-visible{outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--cyan),0 0 18px rgba(54,217,232,.25)}
+.btn:hover::before,.btn:focus-visible::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan),0 0 16px var(--cyan);animation:diode 1.2s ease-in-out infinite}
+.btn.small{min-height:40px;padding:6px 14px 6px 12px;font-size:17px}
+@keyframes diode{50%{opacity:.45}}
+
+/* ---------- Couverture plein cadre ---------- */
+.cover{position:relative;height:clamp(440px,88vh,920px);overflow:hidden;display:grid;align-items:end;isolation:isolate}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;z-index:-2;animation:zoom 24s ease-out forwards}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,28,25,.35) 0%,rgba(33,28,25,.05) 35%,rgba(33,28,25,.55) 68%,var(--ebene) 100%)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.cover .inner{padding:0 max(5vw,16px) clamp(34px,6vh,70px);text-align:center}
+.cover h1{font-size:clamp(40px,8vw,92px);color:#f1d79a;text-shadow:0 2px 0 #3a2610,0 0 30px rgba(233,162,59,.35),0 6px 30px rgba(0,0,0,.8);margin-bottom:.2em}
+.cover .inner p{max-width:none;margin-left:auto;margin-right:auto}
+.cover h1 .par{display:block;font-size:.42em;line-height:1.2;margin-top:.25em}
+.cover .sub{font:italic 500 clamp(19px,2.4vw,26px)/1.3 "Cormorant Garamond",serif;color:var(--ivoire);text-shadow:0 2px 12px #000;margin:0 auto 22px;max-width:none}
+.cover .evol{font:16px/1.4 "Special Elite",monospace;color:#f0c27a;text-shadow:0 0 10px rgba(233,162,59,.45),0 2px 8px #000;margin:-8px auto 22px;max-width:none}
+.enter{display:inline-flex;flex-direction:column;align-items:center;gap:4px;color:var(--cyan);text-decoration:none;font:600 19px "Cormorant Garamond",serif;text-shadow:0 0 10px rgba(54,217,232,.6);min-height:44px}
+.enter svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.wide{margin:34px auto 0;max-width:760px}
+
+/* ---------- Hero ---------- */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:19px}
+
+/* ---------- Manomètre (progression de lecture) ---------- */
+.gauge{position:fixed;right:14px;bottom:14px;width:74px;height:74px;z-index:30;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(54,217,232,.25))}
+.gauge text{font:8px "Special Elite",monospace;fill:#3a2a17}
+
+/* ---------- Vitrines (images) ---------- */
+figure{margin:0}
+.frame{position:relative}
+.frame img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+figcaption{font:14px "Special Elite",monospace;color:var(--mute);margin-top:12px;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,60px);align-items:center}
+.two.rev{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.quote{border-left:3px solid var(--cuivre);padding:4px 0 4px 18px;color:var(--mute);font:italic 500 23px/1.4 "Cormorant Garamond",serif}
+
+/* ---------- Cartes (piliers / électrique) ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{position:relative;background:linear-gradient(180deg,#3a2c24,var(--panel));border:1px solid rgba(185,154,98,.4);border-radius:12px;padding:24px 20px 22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 26px rgba(0,0,0,.35);transition:box-shadow .3s,transform .3s}
+.card::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--vdg);box-shadow:0 0 0 2px #1a1411}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--cyan),0 0 22px rgba(54,217,232,.18),0 10px 26px rgba(0,0,0,.35)}
+.card:hover::after{background:var(--cyan);box-shadow:0 0 0 2px #1a1411,0 0 10px var(--cyan)}
+.card .ico{width:92px;height:92px;display:block;margin:-6px 0 10px -6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:transform .3s}
+.card:hover .ico{transform:scale(1.06) rotate(-2deg)}
+.card p{font-size:16px;color:var(--mute);margin:0}
+
+/* ---------- Frise : afficheurs à tubes lumineux ---------- */
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 10px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:linear-gradient(90deg,var(--cuivre),var(--laiton),var(--cuivre))}
+.step{position:relative;padding-right:16px}
+.nixie{display:inline-flex;gap:3px;padding:5px;background:#120e0c;border:1px solid var(--laiton);border-radius:6px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.nixie span{display:grid;place-items:center;width:22px;height:34px;border-radius:8px 8px 4px 4px;background:radial-gradient(ellipse at 50% 40%,rgba(233,162,59,.18),rgba(20,14,10,.95) 70%);
+  border:1px solid rgba(229,215,185,.18);font:600 24px/1 "Cormorant Garamond",serif;color:#ffb648;text-shadow:0 0 4px #ff9a2a,0 0 10px #e9a23b}
+.step h3{margin-top:14px;font-size:21px}
+.step p{font-size:15.5px;color:var(--mute)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.field{border-top:1px solid var(--laiton);padding-top:16px}
+.field p{font-size:16px;color:var(--mute)}
+
+/* ---------- Télégramme (parchemin) ---------- */
+.telegram{background:var(--ivoire);color:#2a1e12;border-radius:6px;padding:clamp(22px,4vw,44px);position:relative;box-shadow:0 20px 44px rgba(0,0,0,.55);max-width:960px;margin:0 auto;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,50,20,.08) 31px 32px)}
+.telegram h2{color:var(--bordeaux)}
+.telegram .stamp{position:absolute;top:18px;right:18px;border:3px solid var(--bordeaux);color:var(--bordeaux);font:16px "Special Elite",monospace;padding:6px 10px;transform:rotate(8deg);border-radius:4px;opacity:.85}
+.telegram ul{list-style:none;padding:0;margin:0}
+.telegram li{padding:14px 0;border-top:1px dashed rgba(80,50,20,.35)}
+.telegram li strong{color:var(--bordeaux)}
+.telegram p{max-width:none}
+
+/* ---------- Électrique ---------- */
+.elec h2{text-shadow:0 0 18px rgba(54,217,232,.15)}
+.motto{font:italic 500 26px/1.3 "Cormorant Garamond",serif;color:var(--ambre);margin-top:28px;text-align:center;max-width:none}
+
+/* ---------- Spectacles ---------- */
+.show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;background:linear-gradient(120deg,var(--acajou),#2a1f19);border:1px solid rgba(185,154,98,.45);border-radius:14px;padding:clamp(24px,4vw,48px)}
+.f-ico{width:60px;height:60px;display:block;margin:-4px 0 6px -4px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.h-ico{width:64px;height:64px;vertical-align:middle;margin:-8px 12px 0 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.c-ico{width:30px;height:30px;vertical-align:middle;margin:-3px 8px 0 0}
+.contact{font:14px "Special Elite",monospace;color:var(--mute);margin-top:14px}
+
+footer{padding:34px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+footer .logo{margin:0;display:inline-block}
+
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero .wrap,.two,.two.rev,.show{grid-template-columns:minmax(0,1fr)}
+  .two.rev figure{order:-1}
+  .timeline{grid-template-columns:minmax(0,1fr);gap:24px}
+  .timeline::before{left:52px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--cuivre),var(--laiton),var(--cuivre))}
+  .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}
+  .step h3{margin-top:2px}.step p{grid-column:2}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .nav a.l,.nav .btn.small{display:none}
+  .burger{display:block}
+  .gauge{width:58px;height:58px}
+}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}body{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .circuit::after,.btn:hover::before,.mmenu.open,.cover img,.enter svg{animation:none}
+  .card,.card .ico{transition:none}
+}
+
+/* ---------- Pas d'ascenseur (consigne) ---------- */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+/* ---------- Message clic droit ---------- */
+.nocopy{position:fixed;z-index:100;max-width:300px;padding:12px 16px 12px 14px;background:rgba(30,25,22,.97);border:1px solid var(--laiton);border-left:3px solid var(--ambre);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.6);font:15px/1.45 Lora,Georgia,serif;color:var(--ivoire);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.nocopy.on{opacity:1;transform:none}
+.nocopy b{display:block;font:15px "Special Elite",monospace;color:var(--ambre);margin-bottom:2px}
+
+/* ---------- Bouton Retour (toujours visible) ---------- */
+.btn.back{margin-left:auto;white-space:nowrap}
+.btn.back + .burger{margin-left:10px}
+.backband{text-align:center;padding:10px max(5vw,16px) 46px}
+@media(max-width:760px){.nav .btn.back{display:inline-flex}.nav .wrap{flex-wrap:nowrap}.logo{margin-right:8px;white-space:nowrap;font-size:18px}}
+@media(max-width:520px){.btn.back .long{display:none}}
+
+/* ---------- Bouton Retour rectangulaire : en haut et en bas ---------- */
+.backband{text-align:center;padding:10px max(5vw,16px) 46px}
+@media(max-width:760px){
+  .nav .btn.back{display:inline-flex;position:absolute;top:calc(100% + 8px);right:max(5vw,16px);z-index:21;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+  .nav .btn.back .long{display:none}
+  .nav .btn.back + .burger{margin-left:auto}
+}
+
+.btn.back.side{display:none}
+/* ---------- Téléphone à l'horizontale : contenu resserré au centre, bandes de fond sur les côtés ----------
+   --z = part de la largeur gardée (0.6667 = 2/3) : tout le contenu est réduit d'autant, la mise en page reste celle de l'ordinateur. */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  :root{--z:.6667}
+  html{background:var(--ebene)}
+  body{width:calc(100vw * var(--z));margin:0 auto}
+  body>header,body>main,body>footer{zoom:var(--z)}
+  body .nav .btn.back{display:none}
+  .btn.back.side{display:inline-flex;position:fixed;z-index:25;top:10px;left:calc(50vw + 50vw * var(--z) + 10px);margin:0;min-height:38px;padding:5px 12px 5px 10px;gap:8px;font-size:16px}
+  .cover{height:calc(100vh / var(--z) - 62px)}
+  .cover{-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <radialGradient id="gBrass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f1d79a"/><stop offset=".5" stop-color="#b99a62"/><stop offset="1" stop-color="#5e4520"/></radialGradient>
+          <radialGradient id="gCopper" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e2a57c"/><stop offset=".5" stop-color="#96613D"/><stop offset="1" stop-color="#4a2716"/></radialGradient>
+          <radialGradient id="gVdg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#a7b8aa"/><stop offset=".55" stop-color="#64776A"/><stop offset="1" stop-color="#26302a"/></radialGradient>
+          <radialGradient id="gHalo"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset=".45" stop-color="#E9A23B" stop-opacity=".25"/><stop offset="1" stop-color="#E9A23B" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pipe" x1="0" x2="1"><stop offset="0" stop-color="#5e4520"/><stop offset=".45" stop-color="#e3c891"/><stop offset="1" stop-color="#5e4520"/></linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".6"/></filter>
+        </defs></svg>
+
+<header class="nav">
+  <div class="wrap">
+    <span class="logo"><b>V</b>INTU<b>S</b> <span>Légendarium</span></span>
+    <a class="l hide-s" href="#piliers">Les piliers</a>
+    <a class="l hide-s" href="#origines">Les origines</a>
+    <a class="l hide-s" href="#electrique">Le steampunk électrique</a>
+    
+    <a class="btn small back" data-back="1" href="https://vintus.org/">← Retour<span class="long"> à la visite du site</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mmenu" id="mmenu" aria-label="Menu">
+    <a href="#intro">Un futur qui n'a jamais existé</a>
+    <a href="#ingenierie">Une ingénierie qu'on voit</a>
+    <a href="#piliers">Les grands piliers</a>
+    <a href="#origines">Les origines</a>
+    <a href="#objet">L'objet comme récit</a>
+    <a href="#nuances">Ce que ce n'est pas</a>
+    <a href="#electrique">Le steampunk électrique</a>
+  </nav>
+</header>
+<!-- Retour dans la bande de droite (téléphone à l'horizontale) -->
+<a class="btn small back side" data-back="1" href="https://vintus.org/">← Retour</a>
+
+
+<main>
+<!-- ================= COUVERTURE ================= -->
+<section class="cover">
+  <img src="images/couverture.webp" alt="Grande salle d'une manufacture steampunk : machines de laiton, tubes lumineux cyan et cœur de cristal au centre" fetchpriority="high">
+  <div class="inner">
+    <p class="note" style="color:#e9c58a;margin:0 0 6px">Manufacture d'imaginaires · vapeur, laiton &amp; électricité</p>
+    <h1>L'esprit Steampunk<span class="par">par VINTUS Légendarium</span></h1>
+    <p class="sub">Là où les machines rêvent, les légendes prennent vie.</p>
+    <p class="evol">VINTUS fait évoluer le steampunk : la vapeur y rencontre l'électricité.</p>
+    <a class="enter" href="#intro">Entrez dans la manufacture<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<!-- ================= HERO ================= -->
+<section class="band hero" id="intro">
+  <div class="wrap">
+    <div>
+      <h2><img class="h-ico" src="icons/tete-automate.webp" alt="" width="200" height="200">Un futur qui n'a jamais existé</h2>
+      <p class="lead">Un courant esthétique, littéraire et culturel qui imagine un monde où la vapeur, la mécanique apparente et les technologies du XIX<sup>e</sup> siècle — ère victorienne, Belle Époque, révolution industrielle — auraient pris un essor futuriste, souvent à la place de l'électronique moderne et du numérique.</p>
+      <p>Plutôt qu'un futur lisse, froid et dématérialisé, le steampunk mise sur une ingénierie tangible, bruyante et artisanale : laiton poli, cuivre, cuir patiné, rouages visibles, rivets, dirigeables, horlogerie complexe et machines « faites main » où l'on comprend comment chaque pièce entraîne la suivante.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="images/console.webp" alt="Console d'inventeur en laiton avec cadrans et écran lumineux affichant une ville victorienne" loading="lazy"></div>
+      <figcaption>Le numérique, tel qu'on l'aurait rêvé en 1888</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= DÉFINITION / IMAGE ================= -->
+<section class="band alt" id="ingenierie">
+  <div class="wrap two">
+    <div>
+      <h2><img class="h-ico" src="icons/engrenage-ampoule.webp" alt="" width="200" height="200">Une ingénierie qu'on voit, qu'on touche, qu'on entend</h2>
+      <p>Là où nos objets d'aujourd'hui cachent tout derrière une coque lisse, le steampunk ouvre le capot. Les bielles, les manomètres et les engrenages ne sont pas des ornements : ils racontent comment la machine respire.</p>
+      <p class="quote">La fonction nourrit l'esthétique : chaque rouage a une raison d'être là.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="images/sphere-engrenages.webp" alt="Sphère faite d'engrenages, de ressorts et de pièces d'horlogerie sur fond noir" loading="lazy"></div>
+      <figcaption>Mécanique visible et matière brute. Source : Etsy</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="circuit b" aria-hidden="true"></div>
+
+<!-- ================= PILIERS ================= -->
+<section class="band" id="piliers">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2><img class="h-ico" src="icons/usine.webp" alt="" width="200" height="200">Les grands piliers de l'esprit steampunk</h2>
+        <p>Quatre ressorts font tourner l'univers steampunk. Ensemble, ils dessinent un monde où l'on peut toujours voir — et mesurer — ce que fait la machine : chaque tuyau mène quelque part, chaque cadran dit quelque chose.</p>
+      </div>
+      <figure>
+        <div class="frame"><img src="images/manometres.webp" alt="Tuyauterie de cuivre couverte de manomètres, avec une lentille d'où sortent des mesures lumineuses" loading="lazy"></div>
+        <figcaption>Cadrans à aiguille et lectures lumineuses, côte à côte</figcaption>
+      </figure>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img class="ico" src="icons/dirigeable.webp" alt="" width="200" height="200">
+        <h3>Une uchronie industrielle</h3>
+        <p>L'histoire bifurque au XIX<sup>e</sup> siècle. Machines à vapeur, calculateurs mécaniques et aérostats deviennent des technologies de pointe, parfois mêlées d'alchimie, d'exploration polaire ou d'occultisme.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/engrenages.webp" alt="" width="200" height="200">
+        <h3>Le visible plutôt que le caché</h3>
+        <p>Là où la tech actuelle enferme tout dans un circuit invisible, le steampunk montre bielles, engrenages, manomètres et câbles. La fonction nourrit l'esthétique.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/chapeau.webp" alt="" width="200" height="200">
+        <h3>L'artisanat et le détournement</h3>
+        <p>Le « fais-le toi-même » (DIY), le recyclage de pièces anciennes — horlogerie, quincaillerie, optique — et la patine du temps plutôt que le neuf aseptisé.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/boussole.webp" alt="" width="200" height="200">
+        <h3>L'aventure et la démesure</h3>
+        <p>Grandes expéditions, machines volantes improbables, automates, cités de brume et d'acier, avec un goût prononcé pour l'émerveillement et le théâtral.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= ORIGINES ================= -->
+<section class="band alt" id="origines">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2><img class="h-ico" src="icons/livres.webp" alt="" width="200" height="200">Des origines littéraires au terrain visuel et scénique</h2>
+        <p>À l'origine, le terme naît comme un clin d'œil rétro-futuriste au cyberpunk des années 1980, en s'appuyant sur des pères fondateurs comme Jules Verne ou H. G. Wells, puis sur des romans majeurs comme <em>La Machine à différences</em> de William Gibson et Bruce Sterling.</p>
+      </div>
+      <figure>
+        <div class="frame"><img src="images/nautilus.webp" alt="Tableau de bord riveté du Nautilus, avec hublot radar, cadrans, voyants et écrans" loading="lazy"></div>
+        <figcaption>Le Nautilus de Jules Verne, rêvé en tableau de bord</figcaption>
+      </figure>
+    </div>
+    <div class="timeline">
+      <div class="step"><span class="nixie" aria-label="1870"><span>1</span><span>8</span><span>7</span><span>0</span></span><h3>Jules Verne</h3><p><em>Vingt mille lieues sous les mers</em> : le Nautilus, rêve de mécanique et d'exploration.</p></div>
+      <div class="step"><span class="nixie" aria-label="1895"><span>1</span><span>8</span><span>9</span><span>5</span></span><h3>H. G. Wells</h3><p><em>La Machine à explorer le temps</em> : l'inventeur victorien défie les siècles.</p></div>
+      <div class="step"><span class="nixie" aria-label="1987"><span>1</span><span>9</span><span>8</span><span>7</span></span><h3>Le mot est lancé</h3><p>L'écrivain K. W. Jeter forge « steampunk » en écho ironique au cyberpunk.</p></div>
+      <div class="step"><span class="nixie" aria-label="1990"><span>1</span><span>9</span><span>9</span><span>0</span></span><h3><em>La Machine à différences</em></h3><p>Gibson et Sterling imaginent une Angleterre où l'ordinateur mécanique de Babbage aurait fonctionné.</p></div>
+    </div>
+    <p style="margin-top:30px">Très vite, l'esthétique a dépassé la littérature pour irriguer bien d'autres terrains :</p>
+    <div class="fields">
+      <div class="field"><img class="f-ico" src="icons/appareil-photo.webp" alt="" width="200" height="200"><h3>Arts visuels et plastiques</h3><p>Sculptures d'assemblage, accessoires en cuir et laiton, décors rétro-industriels.</p></div>
+      <div class="field"><img class="f-ico" src="icons/masques2.webp" alt="" width="200" height="200"><h3>Costume et performance</h3><p>Silhouettes mêlant codes victoriens, tenues d'explorateurs ou d'ouvriers-inventeurs, avec une forte dimension narrative et incarnée.</p></div>
+      <div class="field"><img class="f-ico" src="icons/arbre-cloche.webp" alt="" width="200" height="200"><h3>Musique et imaginaire</h3><p>Ambiances oscillant entre valses mécaniques, percussions industrielles, cabaret rétro et compositions orchestrales ou minimalistes.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="circuit b" aria-hidden="true"></div>
+
+<!-- ================= IMAGE 2 ================= -->
+<section class="band" id="objet">
+  <div class="wrap two rev">
+    <figure>
+      <div class="frame"><img src="images/lunettes-steampunk.webp" alt="Lunettes d'aviateur en cuir et laiton posées sur des cartes d'exploration anciennes" loading="lazy"></div>
+      <figcaption>Cuir, laiton et cartes d'exploration. Source : Etsy</figcaption>
+    </figure>
+    <div>
+      <h2><img class="h-ico" src="icons/cle.webp" alt="" width="200" height="200">L'objet comme récit</h2>
+      <p>Une paire de lunettes d'aviateur n'est jamais qu'un accessoire : elle suppose un dirigeable, une expédition, une tempête traversée. Dans l'esprit steampunk, chaque objet porte une histoire — et invite celui qui le regarde à l'imaginer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CE QUE CE N'EST PAS ================= -->
+<section class="band alt" id="nuances">
+  <div class="telegram">
+    <span class="stamp">TÉLÉGRAMME</span>
+    <h2><img class="h-ico" src="icons/hibou.webp" alt="" width="200" height="200">Ce que le steampunk n'est pas (ou pas seulement)</h2>
+    <ul>
+      <li><strong>Ce n'est pas un simple « déguisement vintage ».</strong> Coller des engrenages gratuits sur un objet, sans logique mécanique ni intention narrative, crée souvent un effet décoratif superficiel. L'esprit steampunk tient davantage à la cohérence d'un univers et au dialogue entre passé, mécanique et imaginaire.</li>
+      <li><strong>Ce n'est pas figé dans le passé.</strong> Même s'il emprunte au XIX<sup>e</sup> siècle, il parle souvent de nos rapports contemporains à la technique, à l'énergie, à la matière et à la place de l'humain face à la machine.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= STEAMPUNK ÉLECTRIQUE ================= -->
+<section class="band elec" id="electrique">
+  <div class="wrap">
+    <div class="two">
+    <div>
+    <p class="note">Et si la manufacture avait poursuivi ses recherches ?</p>
+    <h2><img class="h-ico" src="icons/fioles.webp" alt="" width="200" height="200">Le steampunk électrique</h2>
+    <p>Imaginons ce que serait devenu le XIX<sup>e</sup> siècle si ses inventeurs avaient découvert l'électricité, l'électronique, puis le numérique. Le charme de l'ancien demeure — laiton, cuivre, bois sombre — mais s'y allument les technologies d'un futur qui n'a jamais existé. Les lueurs électriques n'y dominent jamais : ce sont des sources de lumière dans un monde sombre et chaleureux.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="images/inventeur.webp" alt="Un vieil inventeur règle une ampoule à filament dans un laboratoire où jaillissent des éclairs" loading="lazy"></div>
+      <figcaption>L'inventeur et la lumière domptée</figcaption>
+    </figure>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img class="ico" src="icons/tube.webp" alt="" width="200" height="200">
+        <h3>L'électronique ancienne</h3>
+        <p>Tubes à vide, valves, condensateurs, bobines, interrupteurs, câblages gainés de tissu et lampes témoins.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/atome.webp" alt="" width="200" height="200">
+        <h3>L'énergie électrique</h3>
+        <p>Éclairs, arcs électriques, étincelles, halos lumineux et décharges maîtrisées.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/ecran.webp" alt="" width="200" height="200">
+        <h3>Le numérique rétrofuturiste</h3>
+        <p>Circuits gravés dans le cuivre, matrices de points, chiffres lumineux et écrans monochromes.</p>
+      </article>
+      <article class="card">
+        <img class="ico" src="icons/libellule.webp" alt="" width="200" height="200">
+        <h3>Les machines intelligentes</h3>
+        <p>Interfaces mécaniques, claviers anciens, écrans intégrés, instruments hybrides et automates.</p>
+      </article>
+    </div>
+
+    <p class="motto">« Le passé devient le laboratoire du futur. »</p>
+  </div>
+</section>
+
+<div class="circuit b" aria-hidden="true"></div>
+
+<!-- ================= PASSERELLE SPECTACLES ================= -->
+<section class="band">
+  <div class="wrap show">
+    <div>
+      <h2><img class="h-ico" src="icons/masques.webp" alt="" width="200" height="200">Le merveilleux descend dans la rue</h2>
+      <p>C'est de cet univers qu'est né le site de VINTUS Légendarium. Nos géants, portés et animés par des marionnettistes, en partagent l'esprit : une mécanique qu'on voit, une matière qu'on touche, et des histoires qui se racontent en grand, au milieu du public.</p>
+      <p>Retrouvez nos géants et nos propositions de spectacles sur le site de la manufacture.</p>
+      <p class="contact"><img class="c-ico" src="icons/enveloppe.webp" alt="" width="200" height="200">Contact : cievintus@gmail.com · 06 51 02 63 83</p>
+    </div>
+  </div>
+</section>
+<div class="backband"><a class="btn" data-back="1" href="https://vintus.org/">← Retourner à la visite du site</a></div>
+</main>
+
+<footer>
+  <span class="logo"><b>V</b>INTU<b>S</b> <span>Légendarium</span></span>
+  <p class="note" style="margin:8px auto 0">Des géants au service de votre légende · Saint-Hippolyte-du-Fort (Gard)</p>
+</footer>
+
+<!-- Manomètre de lecture -->
+<svg class="gauge" viewBox="-40 -40 80 80" aria-hidden="true">
+  <circle r="38" fill="url(#gBrass)"/><circle r="31" fill="#efe3c8"/>
+  <path d="M-22 22A31 31 0 1 1 22 22" fill="none" stroke="#96613D" stroke-width="3" stroke-dasharray="2 4"/>
+  <path d="M15 -27A31 31 0 0 1 22 22" fill="none" stroke="#642F30" stroke-width="4"/>
+  <line id="pNeedle" x1="0" y1="5" x2="0" y2="-25" stroke="#642F30" stroke-width="2.5" stroke-linecap="round" transform="rotate(-135)"/>
+  <circle r="4" fill="#3a2a17"/>
+  <text y="18" text-anchor="middle">LECTURE</text>
+</svg>
+
+<div class="nocopy" id="nocopy" role="status" aria-live="polite"><b>Mécanisme verrouillé</b>Les images de la manufacture restent à l'atelier. Merci de votre compréhension !</div>
+<script>
+{
+// Bouton Retour : ferme la fenêtre du site Vintus, ou revient en arrière si la page est ouverte seule
+const HOME='https://vintus.org/';
+document.querySelectorAll('a[data-back]').forEach(a=>{
+  a.href=HOME;
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(window.parent !== window){ window.parent.postMessage("vintus-retour","*"); }   // dans la fenêtre du site : on la ferme
+    else if(history.length>1){ history.back(); }                                   // page ouverte seule
+    else{ location.href=HOME; }
+  });
+});
+// clic droit désactivé, avec un message courtois
+const nc=document.getElementById('nocopy'); let ncT;
+document.addEventListener('contextmenu',e=>{
+  e.preventDefault();
+  const x=Math.min(e.clientX+12,innerWidth-320), y=Math.min(e.clientY+12,innerHeight-110);
+  nc.style.left=Math.max(8,x)+'px'; nc.style.top=Math.max(8,y)+'px';
+  nc.classList.add('on'); clearTimeout(ncT); ncT=setTimeout(()=>nc.classList.remove('on'),2500);
+});
+// menu mobile : trois barres
+const bg=document.getElementById('burger'), mm=document.getElementById('mmenu');
+const setMenu=o=>{mm.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');};
+bg.addEventListener('click',()=>setMenu(!mm.classList.contains('open')));
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))setMenu(false);});
+// l'aiguille du manomètre de lecture avance avec le défilement
+const pN=document.getElementById('pNeedle');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  pN.setAttribute('transform',`rotate(${-135+(h>0?scrollY/h:0)*270})`);
+},{passive:true});
+}
+</script>
+</body>
+</html>
