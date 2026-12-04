@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<!-- steampunk-vintus V32 GitHub — charte « Steampunk néo-victorien électrique » — page autonome (GitHub Pages) -->
+<!-- steampunk-vintus V33 GitHub — charte « Steampunk néo-victorien électrique » — page autonome (GitHub Pages) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'esprit Steampunk – VINTUS Légendarium</title>
 <meta name="theme-color" content="#211C19">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="L'esprit steampunk : vapeur, laiton, rouages visibles, électricité rêvée et imaginaire du XIXe siècle. Une page de la Manufacture VINTUS Légendarium.">
 <link rel="icon" href="icons/engrenage-ampoule.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,17 +217,18 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 }
 
 .btn.back.side{display:none}
-/* ---------- Téléphone à l'horizontale : contenu resserré au centre, bandes de fond sur les côtés ----------
-   --z = part de la largeur gardée (0.6667 = 2/3) : tout le contenu est réduit d'autant, la mise en page reste celle de l'ordinateur. */
+/* ---------- Téléphone à l'horizontale ----------
+   La couverture reste plein écran (réglages normaux). Le contenu qui suit devient une colonne centrée, aérée,
+   d'environ 640 px de large, texte d'environ 15 px : tout est réduit à 85 % (--z), les fonds de bandes restent pleine largeur. */
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  :root{--z:.6667}
-  html{background:var(--ebene)}
-  body{width:calc(100vw * var(--z));margin:0 auto}
-  body>header,body>main,body>footer{zoom:var(--z)}
-  body .nav .btn.back{display:none}
-  .btn.back.side{display:inline-flex;position:fixed;z-index:25;top:10px;left:calc(50vw + 50vw * var(--z) + 10px);margin:0;min-height:38px;padding:5px 12px 5px 10px;gap:8px;font-size:16px}
-  .cover{height:calc(100vh / var(--z) - 62px)}
-  .cover{-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+  :root{--z:.85}
+  main>section.band,main>.backband,body>footer{zoom:var(--z)}
+  main>section.band .wrap{max-width:760px;padding-left:24px;padding-right:24px}
+  .band p,.band li{line-height:1.6}
+  /* barre du haut sur une seule ligne : libellé court du bouton, liens un peu plus petits */
+  .nav .wrap{flex-wrap:nowrap}
+  .nav .btn.back .long{display:none}
+  .nav a.l{font-size:15px}
 }
 </style>
 </head>
